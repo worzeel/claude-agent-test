@@ -4,17 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a simple Go test application (`claude-agent-test`) consisting of a single main.go file that prints "Hello World". The project uses Go 1.25 and has a minimal structure for testing Claude Code capabilities.
+This is a Go test application (`claude-agent-test`) featuring a text analysis service that provides detailed statistics about text paragraphs. The service can analyze character counts, word counts, sentences, paragraphs, reading time estimates, and other metrics useful for text editors. The project uses Go 1.25 and serves as a testing ground for Claude Code capabilities.
 
 ## Common Commands
 
 ### Build and Run
-- `go run main.go` - Compile and run the application directly
+- `go run main.go` - Run the text analysis demo
+- `go run .` - Alternative way to run the demo
 - `go build` - Build the executable
 - `go build -o claude-agent-test` - Build with specific output name
 
 ### Testing
-- `go test` - Run tests (no tests currently exist)
+- `go test` - Run comprehensive test suite for text analysis service
+- `go test -v` - Run tests with verbose output
 - `go test ./...` - Run all tests in project and subdirectories
 
 ### Code Quality
@@ -29,10 +31,27 @@ This is a simple Go test application (`claude-agent-test`) consisting of a singl
 
 ## Architecture
 
-The codebase has a minimal structure:
-- `main.go` - Entry point with a simple Hello World program
+The codebase structure:
+- `main.go` - Entry point demonstrating the text analysis service
+- `textanalysis.go` - Core text analysis service with `AnalyzeText()` function and `TextStats` struct
+- `textanalysis_test.go` - Comprehensive test suite covering all functionality and edge cases
 - `go.mod` - Go module definition specifying Go 1.25
 - `.gitignore` - Standard Go gitignore excluding binaries and build artifacts
-- Single package (`main`) with one function
 
-This is a testing repository designed to experiment with Claude Code capabilities rather than a production application.
+### Text Analysis Service
+
+The `AnalyzeText(text string) TextStats` function provides:
+- Character counts (with and without spaces)
+- Word and sentence counting
+- Paragraph and line counting
+- Average words per sentence calculation
+- Longest and shortest word identification
+- Reading time estimation (based on 200 WPM)
+
+Key helper functions:
+- `countWords()` - Extracts and counts valid words (containing letters)
+- `countSentences()` - Counts sentences by punctuation marks (only if words present)
+- `countParagraphs()` - Counts paragraphs separated by double newlines
+- `findLongestAndShortest()` - Identifies extremes in word lengths
+
+This is a testing repository designed to experiment with Claude Code capabilities.
